@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Module 4 -- the Godot project cannot read files outside res://, so it keeps COPIES of two data files.
+"""Module 4 -- the Godot project cannot read files outside res://, so it keeps COPIES of four data files.
 This script fails if a copy has drifted from its source:
 
   godot_project/data/camera_path.json    == data/camera_path.json              (same data; "_comment" may differ)
   godot_project/data/wringin_lawang.json == ../../shared/wringin_lawang.json   (byte-identical; gate of Modul 2-5)
+  godot_project/data/mymodel.obj         == ../../Modul3_Grafkom/mymodel.obj    (the Modul 3 gate mesh)
+  godot_project/data/texture.png         == ../../Modul3_Grafkom/web/texture.png (made by Modul 3 make_model.py)
 
     python3 tools/check_shared.py        -> exit 0 when both copies are in sync
 
@@ -17,6 +19,8 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAIRS = [  # (source, copy, compare parsed data without "_comment" instead of bytes)
     ("data/camera_path.json", "godot_project/data/camera_path.json", True),
     ("../../shared/wringin_lawang.json", "godot_project/data/wringin_lawang.json", False),
+    ("../../Modul3_Grafkom/mymodel.obj", "godot_project/data/mymodel.obj", False),
+    ("../../Modul3_Grafkom/web/texture.png", "godot_project/data/texture.png", False),
 ]
 
 

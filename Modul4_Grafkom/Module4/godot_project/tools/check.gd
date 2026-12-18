@@ -146,7 +146,7 @@ func _check_gate() -> void:
 		first = false
 	# passage = gap between the two halves' inner faces (kaki_timur / kaki_barat)
 	var gap: float = parts["kaki_timur"].position.x - parts["kaki_barat"].end.x
-	print("[check] gate: %d boxes, size %.2f x %.2f x %.2f m (w x h x d), passage %.2f m, scale %.2f" % [
+	print("[check] gate (Modul 3 mesh): %d design boxes, size %.2f x %.2f x %.2f m (w x h x d), passage %.2f m, scale %.2f" % [
 		parts.size(), all.size.x, all.size.y, all.size.z, gap, gate.model_scale])
 	var pw := _main.get_node("PathWalker") as Path3D
 	var pts := pw.curve.get_baked_points()

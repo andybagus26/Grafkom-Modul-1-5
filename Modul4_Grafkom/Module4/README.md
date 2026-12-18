@@ -44,9 +44,9 @@ on a host with no Godot binary and has not been opened in the editor).
 | `quaternion.py` | quaternion construction, slerp, axis-angle extraction, Euler-vs-quaternion gimbal-lock demo | Slerp running example; gimbal-lock invariance |
 | `foot_slide_bug.py` | root-motion-speed vs. animation-stride-rate mismatch, diagnosed from the growing displacement gap | Lab 2 diagnose-and-fix |
 | `data/camera_path.json` | 5 control points, a semicircular flyover of the gate (radius 8, height 3) | Case Study camera path |
-| `tools/check_shared.py` | the Godot project's data copies are in sync: `camera_path.json` (same data) and `wringin_lawang.json` (byte-identical to `../../shared/`) | data hygiene |
+| `tools/check_shared.py` | the Godot project's data copies are in sync: `camera_path.json` (same data), `wringin_lawang.json`, `mymodel.obj`, `texture.png` (byte-identical to their sources) | data hygiene |
 | `tests.py` | every running example + the IK-reachability exception + the gimbal-lock invariance, asserted exactly | MASTER Sec 11.2 |
-| `godot_project/` | the same four primitives (arm FK/IK, spline camera, gimbal-lock cubes, foot-slide walker) inside Godot 4, plus **Gapura Wringin Lawang** built from `../../shared/wringin_lawang.json` at 1:2.5 (`temple_blockout.gd`) | Lab 3 "ship" deliverable |
+| `godot_project/` | the same four primitives (arm FK/IK, spline camera, gimbal-lock cubes, foot-slide walker) inside Godot 4, plus **Gapura Wringin Lawang**, the textured Modul 3 mesh at 1:2.5 (`temple_blockout.gd`) | Lab 3 "ship" deliverable |
 
 ## What `python tests.py` asserts
 
@@ -108,18 +108,20 @@ on a host with no Godot binary and has not been opened in the editor).
    fallback (MASTER Sec 3.2 item 1/5).
 3. **Case-study building: Gapura Wringin Lawang** (Trowulan), the one building
    shared by Modul 2-5 (Modul 2 floor plan, Modul 3 mesh, Modul 5 AR model).
-   `temple_blockout.gd` (file name kept so `Main.tscn` is unchanged) builds it
-   from `godot_project/data/wringin_lawang.json`, a copy of
-   `../../shared/wringin_lawang.json` (`res://` cannot reach outside the
-   project; `python3 tools/check_shared.py` checks the copy). Batur, 7 tiers per
-   half with the sheer inner face of a candi bentar, andesite stairs at both
-   ends of the passage, which runs along z. Scale **1:2.5** (6.2 m tall,
-   5.2 x 4.6 m base, passage 1.4 m): at 1:1 the 15.5 m gate would not fit the
-   existing layout (camera spline radius 8 m, path walker radius 5 m), and at
-   1:2 the camera could not frame the gate and the walkers together. The
-   camera's `look_target` moved from (0, 2, 0) to (0, 2.6, 0). Every Lab 2-3
-   number is unchanged; `tools/check.gd` also prints the gate size and the
-   path walker's minimum clearance to it (1.50 m).
+   `temple_blockout.gd` (file name kept so `Main.tscn` is unchanged) shows the
+   **Modul 3 mesh itself**: `godot_project/data/mymodel.obj` + `texture.png`
+   are copies of `../../Modul3_Grafkom/mymodel.obj` and `web/texture.png`
+   (brick + andesite atlas), flat-shaded per triangle like the Modul 3
+   rasteriser (the OBJ has no normals). `res://` cannot reach outside the
+   project; `python3 tools/check_shared.py` checks every copy. Scale **1:2.5**
+   (6.2 m tall, 5.2 x 4.6 m base, passage 1.4 m along z): at 1:1 the 15.5 m
+   gate would not fit the existing layout (camera spline radius 8 m, path
+   walker radius 5 m), and at 1:2 the camera could not frame the gate and the
+   walkers together. The camera's `look_target` moved from (0, 2, 0) to
+   (0, 2.6, 0). Every Lab 2-3 number is unchanged; `tools/check.gd` also prints
+   the gate size (from `data/wringin_lawang.json`) and the path walker's minimum
+   clearance to it (1.50 m).
+
 4. **Godot project fixes after the first real run (2026-09-29, Godot 4.7.2).**
    - **Nothing showed in the editor**, only when playing: every mesh is built
      in `_ready()`, which the editor does not run. All five scripts are now
