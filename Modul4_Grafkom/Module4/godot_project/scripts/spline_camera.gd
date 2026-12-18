@@ -21,7 +21,7 @@ extends Path3D
 @export var control_points_json: String = "res://data/camera_path.json"
 @export var seconds_per_lap: float = 12.0
 @export var samples_per_segment: int = 10
-@export var look_target: Vector3 = Vector3(0, 2, 0)          # the temple, world space
+@export var look_target: Vector3 = Vector3(0, 2.6, 0)        # the gate (1:2.5, 6.2 m tall), world space
 @export var overview_camera_path: NodePath = ^"../OverviewCamera"
 
 var _follow: PathFollow3D

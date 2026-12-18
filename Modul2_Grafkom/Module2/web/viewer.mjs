@@ -9,7 +9,7 @@
  * vertex lands relative to the pixel-centre grid.
  *
  * URL parameters (all optional):
- *   ?plan=../pusaka_plan.json   which plan to draw (same schema)
+ *   ?plan=../wringin_lawang_plan.json   which plan to draw (same schema)
  *   ?offset=0.5                 shift LINE vertices by +1/2 px (default 0.5)
  *   ?fill=0                     outline only (default: silhouette filled)
  *   ?aa=0                       turn MSAA off (default on)
@@ -30,7 +30,7 @@
 import * as THREE from "three";
 
 const q = new URLSearchParams(location.search);
-const PLAN_URL = q.get("plan") || "../pusaka_plan.json";
+const PLAN_URL = q.get("plan") || "../wringin_lawang_plan.json";
 const LINE_OFFSET = q.has("offset") ? +q.get("offset") : 0.5;
 const AA = q.get("aa") !== "0";
 const DUMP = q.get("dump") === "1";
@@ -57,7 +57,7 @@ const CATEGORY = {
   shrine: 0x5ec962,
   axis:   0xfde725,
 };
-const LABEL = { wall: "dinding / wall", cella: "cella (ruang utama)", stair: "tangga / stair",
+let LABEL = { wall: "dinding / wall", cella: "cella (ruang utama)", stair: "tangga / stair",
   shrine: "candi perwara / shrine", axis: "sumbu / axis" };
 const MARKER = { wall: "■", cella: "◆", stair: "▲", shrine: "●", axis: "✚" };
 
@@ -117,8 +117,12 @@ function placeMarkers() {
   const seen = new Set();
   for (const pl of plan.polylines) {
     const pts = pl.points.map(world2screen);
-    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
-    const cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    // closed outline: marker on the middle of its FIRST edge, so nested outlines
+    // that share a centre (stacked roof tiers) do not pile their markers up;
+    // open polyline: its centroid
+    const src = pl.closed && pts.length > 2 ? pts.slice(0, 2) : pts;
+    const cx = src.reduce((a, p) => a + p[0], 0) / src.length;
+    const cy = src.reduce((a, p) => a + p[1], 0) / src.length;
     const id = `${pl.category}:${Math.round(cx / 40)}:${Math.round(cy / 40)}`;
     if (seen.has(id)) continue;
     seen.add(id);
@@ -201,6 +205,8 @@ fetch(PLAN_URL)
     plan = p;
     world2screen = makeWorldToScreen(plan);
     document.getElementById("planname").textContent = plan.name;
+    // a plan may rename the 5 legend categories for its own building (same keys, same colours)
+    if (plan.legend) LABEL = { ...LABEL, ...plan.legend };
     buildLegend();
     const fillBox = document.getElementById("fill");
     if (q.get("fill") === "0") fillBox.checked = false;

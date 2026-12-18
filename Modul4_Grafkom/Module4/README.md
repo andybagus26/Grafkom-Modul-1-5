@@ -43,9 +43,10 @@ on a host with no Godot binary and has not been opened in the editor).
 | `spline.py` | Catmull-Rom point evaluation + full-path sampler + `camera_path.json` loader | Spline running example, q(0.5)=(3,1) |
 | `quaternion.py` | quaternion construction, slerp, axis-angle extraction, Euler-vs-quaternion gimbal-lock demo | Slerp running example; gimbal-lock invariance |
 | `foot_slide_bug.py` | root-motion-speed vs. animation-stride-rate mismatch, diagnosed from the growing displacement gap | Lab 2 diagnose-and-fix |
-| `data/camera_path.json` | 5 control points, a semicircular flyover of the temple (radius 8, height 3) | Case Study camera path |
+| `data/camera_path.json` | 5 control points, a semicircular flyover of the gate (radius 8, height 3) | Case Study camera path |
+| `tools/check_shared.py` | the Godot project's data copies are in sync: `camera_path.json` (same data) and `wringin_lawang.json` (byte-identical to `../../shared/`) | data hygiene |
 | `tests.py` | every running example + the IK-reachability exception + the gimbal-lock invariance, asserted exactly | MASTER Sec 11.2 |
-| `godot_project/` | the same four primitives (arm FK/IK, spline camera, gimbal-lock cubes, foot-slide walker) inside Godot 4, plus a procedural temple blockout | Lab 3 "ship" deliverable |
+| `godot_project/` | the same four primitives (arm FK/IK, spline camera, gimbal-lock cubes, foot-slide walker) inside Godot 4, plus **Gapura Wringin Lawang** built from `../../shared/wringin_lawang.json` at 1:2.5 (`temple_blockout.gd`) | Lab 3 "ship" deliverable |
 
 ## What `python tests.py` asserts
 
@@ -105,12 +106,20 @@ on a host with no Godot binary and has not been opened in the editor).
    imported skeleton. Students who rig a real free/AI model get full credit
    for the richer version; the primitive-mesh project is the documented
    fallback (MASTER Sec 3.2 item 1/5).
-3. **Temple case-study artifact.** `temple_blockout.gd` procedurally builds a
-   stacked-box temple silhouette (matching Module 1/3's "deterministic
-   generator, no binary asset" rule) rather than importing
-   `Module3/data/pusaka_model.obj` across a project boundary. A student's own
-   textured model from Module 3 is a straightforward drop-in (`.obj`/`.glb`
-   import + `MeshInstance3D`).
+3. **Case-study building: Gapura Wringin Lawang** (Trowulan), the one building
+   shared by Modul 2-5 (Modul 2 floor plan, Modul 3 mesh, Modul 5 AR model).
+   `temple_blockout.gd` (file name kept so `Main.tscn` is unchanged) builds it
+   from `godot_project/data/wringin_lawang.json`, a copy of
+   `../../shared/wringin_lawang.json` (`res://` cannot reach outside the
+   project; `python3 tools/check_shared.py` checks the copy). Batur, 7 tiers per
+   half with the sheer inner face of a candi bentar, andesite stairs at both
+   ends of the passage, which runs along z. Scale **1:2.5** (6.2 m tall,
+   5.2 x 4.6 m base, passage 1.4 m): at 1:1 the 15.5 m gate would not fit the
+   existing layout (camera spline radius 8 m, path walker radius 5 m), and at
+   1:2 the camera could not frame the gate and the walkers together. The
+   camera's `look_target` moved from (0, 2, 0) to (0, 2.6, 0). Every Lab 2-3
+   number is unchanged; `tools/check.gd` also prints the gate size and the
+   path walker's minimum clearance to it (1.50 m).
 4. **Godot project fixes after the first real run (2026-09-29, Godot 4.7.2).**
    - **Nothing showed in the editor**, only when playing: every mesh is built
      in `_ready()`, which the editor does not run. All five scripts are now
@@ -149,3 +158,4 @@ on a host with no Godot binary and has not been opened in the editor).
 | `godot_project/` | **authored, not editor-verified on this host** (no Godot binary) | 2026-09-06 | Godot 4.2+ (target) |
 | student run (Lab 1–3) | `python3 tests.py` **64 ok**; project imports and runs headless with no errors; `tools/check.gd` reproduces FK/IK, gimbal lock, foot-slide (bug 0.5 m/s, fix 0), path walker (slide 3 mm / 3 m); scene rendered with `--write-movie`; Web export in `build/web/` | 2026-11-09 | macOS 27.2 arm64, Python 3.14.7, Godot 4.7.2.stable (Homebrew); Web build opened in Chrome 156 (WebGL2) |
 | `godot_project/` after the item-4 fixes | **runs with no errors or warnings** (headless, 300 frames); a headless check script confirms: `PathCamera` current, curve 41 points (8,3,0) → (−8,3,0), path camera faces the temple (dot 1.0000), footfall gap 0.62 m at t = 1.25 s (= 1.5·t − 1.0·t); the editor reopens `Main.tscn` with the `@tool` scripts and no errors. Not checked by eye in the windowed editor | 2026-09-29 | Godot 4.7.2 stable (win64) |
+| Wringin Lawang gate (shared theme Modul 2-5) | `tests.py` **64 ok** (unchanged); `tools/check_shared.py` in sync; `tools/check.gd`: all earlier numbers identical, plus gate 5.20 x 6.20 x 5.40 m, passage 1.40 m, path-walker clearance 1.50 m; Web build re-exported, runs in Chrome headless with no page errors | 2026-12-18 | macOS 27.3 arm64, Godot 4.7.2, Chrome 159 |

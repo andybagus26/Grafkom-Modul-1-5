@@ -1,0 +1,30 @@
+{
+  "name": "Gapura Wringin Lawang (Trowulan, Majapahit, abad ke-14) -- ukuran bersama Modul 2-5",
+  "units": "metres (ukuran asli, bukan skala)",
+  "frame": "x = timur (+) / barat (-), y = atas, z = utara (+) / selatan (-); titik asal di tengah lorong, di permukaan tanah. Denah Modul 2 memakai bidang x-z sebagai x-y (y denah = utara).",
+  "provenance": "Proporsi karya Andy Bagus (2026, CC0), mengikuti ukuran keseluruhan yang dipublikasikan: tinggi 15,5 m, tapak 13 x 11,5 m, lorong 3,5 m. Bukan hasil survei; bukan replika akurat.",
+  "sources": [
+    "Wikipedia, 'Trowulan' (bagian Wringin Lawang), https://en.wikipedia.org/wiki/Trowulan",
+    "beritajatim.com, artikel Candi Wringin Lawang (tinggi 15,50 m, tapak 13 x 11,5 m, badan bata, tangga batu), https://beritajatim.com/?p=1098816",
+    "detik.com Jatim, '5 Situs Bersejarah Trowulan Bukti Kejayaan Majapahit', https://www.detik.com/jatim/budaya/d-8038359/5-situs-bersejarah-trowulan-bukti-kejayaan-majapahit"
+  ],
+  "passage_width": 3.5,
+  "batur": { "x_half": 6.5, "z_half": 5.75, "y0": 0.0, "y1": 0.6 },
+  "half_tiers_note": "Satu belahan (sisi timur, x > 0). Sisi dalam setiap tingkat tetap di x = passage_width/2: bidang dalam yang rata dan tegak itulah ciri candi bentar (satu candi dibelah dua). Belahan barat = cermin terhadap x = 0.",
+  "half_tiers": [
+    { "name": "kaki",    "x_out": 6.50, "y0": 0.60,  "y1": 3.50,  "z_half": 5.00 },
+    { "name": "badan",   "x_out": 5.75, "y0": 3.50,  "y1": 8.00,  "z_half": 4.25 },
+    { "name": "pelipit", "x_out": 6.10, "y0": 8.00,  "y1": 8.60,  "z_half": 4.60 },
+    { "name": "atap1",   "x_out": 5.25, "y0": 8.60,  "y1": 10.75, "z_half": 3.75 },
+    { "name": "atap2",   "x_out": 4.50, "y0": 10.75, "y1": 12.50, "z_half": 2.90 },
+    { "name": "atap3",   "x_out": 3.75, "y0": 12.50, "y1": 14.00, "z_half": 2.00 },
+    { "name": "puncak",  "x_out": 3.00, "y0": 14.00, "y1": 15.50, "z_half": 1.10 }
+  ],
+  "stairs": { "x_half": 1.75, "z_from": 5.75, "z_to": 6.75, "y1": 0.3, "treads": 3 },
+  "colours_rgb": {
+    "bata": [158, 74, 51],
+    "bata_gelap": [140, 64, 46],
+    "bata_terang": [173, 87, 61],
+    "andesit": [107, 107, 102]
+  }
+}

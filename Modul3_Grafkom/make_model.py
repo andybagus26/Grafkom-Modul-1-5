@@ -3,8 +3,8 @@
 make_model.py
 Satu perintah untuk menghasilkan semua aset turunan secara deterministik (tidak ada aset biner yang
 perlu di-commit untuk model sendiri):
-    mymodel.obj        <- generate_mymodel.py (pilar 432 segitiga, UV, winding CCW)
-    texture.ppm        <- generate_texture.py (512x512, CC0, karya sendiri)
+    mymodel.obj        <- generate_mymodel.py (Gapura Wringin Lawang dari ../shared/, 252 segitiga, UV, CCW)
+    texture.ppm        <- generate_texture.py (atlas bata merah + andesit 512x512, CC0, karya sendiri)
     web/mymodel.obj    salinan untuk viewer Three.js (GitHub Pages hanya menyajikan folder web/)
     web/texture.png    texture.ppm dikonversi ke PNG (browser tidak bisa memuat PPM)
 
@@ -37,8 +37,8 @@ def write_png(path, rgb):
 
 
 def main():
-    generate_mymodel.generate_pillar_obj("mymodel.obj")
-    generate_texture.generate_stone_texture("texture.ppm")
+    generate_mymodel.generate_obj("mymodel.obj")
+    generate_texture.generate_brick_texture("texture.ppm")
     os.makedirs("web", exist_ok=True)
     shutil.copyfile("mymodel.obj", "web/mymodel.obj")
     write_png("web/texture.png", read_ppm("texture.ppm"))

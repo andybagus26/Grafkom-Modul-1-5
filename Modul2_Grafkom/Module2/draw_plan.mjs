@@ -1,5 +1,5 @@
 /* Module 2 -- render the Pusaka3D floor plan headless with the from-scratch
- * rasteriser.  node draw_plan.mjs --w 800 --h 600 [--plan pusaka_plan.json]
+ * rasteriser.  node draw_plan.mjs --w 800 --h 600 [--plan wringin_lawang_plan.json]
  *                                 [--fill] [--out out/plan_scratch.ppm] */
 import { loadPlan, renderPlan, newFramebufferForPlan } from "./plan.mjs";
 import { mkdirSync } from "node:fs";
@@ -11,7 +11,7 @@ const val = (k, d) => {
 };
 const w = +val("--w", 800);
 const h = +val("--h", 600);
-const planPath = val("--plan", "pusaka_plan.json");
+const planPath = val("--plan", "wringin_lawang_plan.json");
 const out = val("--out", "out/plan_scratch.ppm");
 const fill = process.argv.includes("--fill");
 

@@ -9,4 +9,6 @@
 [check] walker speed 1.50 m/s (stride*rate = 1.00): gap at t=0..5 s = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
 [check] walker speed 1.00 m/s (stride*rate = 1.00): gap at t=0..5 s = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 [check] path walker: path length 15.54 m; 3.0 s -> root travelled 3.003 m, animation stride 3.000 m, slide 0.003 m
+[check] gate: 23 boxes, size 5.20 x 6.20 x 5.40 m (w x h x d), passage 1.40 m, scale 0.40
+[check] path walker min clearance to the gate footprint = 1.50 m over 121 baked points
 [check] DONE

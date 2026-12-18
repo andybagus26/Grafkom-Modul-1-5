@@ -51,8 +51,8 @@ def lab1():
     M, V, P, Vp = we.build_matrices()
     p = np.append(we.load_positions("mymodel.obj")[we.VERTEX_INDEX - 1], 1.0)
     pw, pv = M @ p, V @ M @ p
-    check("object->world = hitungan tangan", np.allclose(pw[:3], [0.692820, -0.7, -1.4], atol=5e-4), v(pw[:3], 6))
-    check("world->view = hitungan tangan", np.allclose(pv[:3], [0.692820, -1.084652, -5.260564], atol=5e-4), v(pv[:3], 6))
+    check("object->world = hitungan tangan", np.allclose(pw[:3], [1.316774, -0.7, -0.732184], atol=5e-4), v(pw[:3], 6))
+    check("world->view = hitungan tangan", np.allclose(pv[:3], [1.316774, -1.229522, -4.608649], atol=5e-4), v(pv[:3], 6))
     pc = P @ pv
     check("w_clip == -z_view", math.isclose(pc[3], -pv[2], rel_tol=1e-12), f"w={pc[3]:.6f}")
     check("cek handedness scene Lab 1 lulus", quiet(we.handedness_checks, M, V, P, Vp))

@@ -23,7 +23,8 @@ node tests.mjs                 # -> ALL CHECKS PASSED (16 ok)
 node lab2.mjs                  # every Lab 2 measurement in one run
 node draw_square.mjs --mode fill      # the Fully Worked Example
 node triangle_gap_bug.mjs            # diagnose-and-fix: shared-edge cracks/doubles
-node draw_plan.mjs --w 800 --h 600 --fill    # the Pusaka3D plan, from scratch
+node make_plan.mjs                   # wringin_lawang_plan.json from ../../shared/
+node draw_plan.mjs --w 800 --h 600 --fill    # the Wringin Lawang plan, from scratch
 node bench.mjs                       # forward vs backward timing
 npm run serve       # zero-dependency server -> http://localhost:3000/web/
 npm run capture     # headless Chrome renders web/ -> out/plan_three_*.ppm
@@ -40,7 +41,9 @@ loaded from a CDN in `web/index.html`; `serve` is optional).
 | `raster.mjs` | Framebuffer, `lineDDA`, `lineBresenham` (8 octants), `edge`, `triangle` (+ top-left rule), `barycentric`, `coverage`, PPM r/w | E1-E5, watertightness |
 | `metrics.mjs` | `psnr`, global `ssim`, `pixelStats` | Step 4, Case Study diff |
 | `plan.mjs` | load `pusaka_plan.json`; the single `worldToScreen` (y-flip); `renderPlan` | Case Study |
-| `pusaka_plan.json` | committed Prambanan-style floor plan (metres, y-up) | Case Study input (fallback) |
+| `make_plan.mjs` | builds `wringin_lawang_plan.json` from `../../shared/wringin_lawang.json` (the dimensions shared by Modul 2-5) | Case Study input |
+| `wringin_lawang_plan.json` | **my plan**: Gapura Wringin Lawang, top view (metres, y-up), 23 polylines / 68 segments; the default everywhere | Case Study input |
+| `pusaka_plan.json` | committed Prambanan-style floor plan (metres, y-up) | starter fallback, still drawable with `--plan` |
 | `draw_plan.mjs` | render the plan headless -> `out/plan_scratch.ppm` | Case Study step 2 |
 | `draw_square.mjs` | Fully Worked Example: 6x6 square, outline / fill / coverage | Steps 1-4 |
 | `triangle_gap_bug.mjs` | diagnose-and-fix: shared-edge cracks/doubles, coverage image, proof | Lab 2 |
@@ -98,10 +101,15 @@ loaded from a CDN in `web/index.html`; `serve` is optional).
   the framebuffer allocation cost (0.003 ms -- it was not distorting the timing).
 - `package.json` pins `three@0.160.0`, `serve@14.2.7`; root `index.html`
   redirects to `web/` for GitHub Pages.
-- Own plan: none was available, so the fallback `pusaka_plan.json` is used.
-  To grade your own building, add `myplan.json` (same schema) and run
-  `node draw_plan.mjs --plan myplan.json --fill` and open
-  `web/?plan=../myplan.json`.
+- Own plan: **Gapura Wringin Lawang** (Trowulan), the one building that Modul 2-5
+  share. `node make_plan.mjs` writes `wringin_lawang_plan.json` from
+  `../../shared/wringin_lawang.json` (same schema as the starter plan, so
+  nothing else had to change). The plan may carry a `legend` field; the viewer
+  uses it to rename the 5 categories (wall = batur & kaki, cella = badan,
+  stair = tangga, shrine = atap bertingkat, axis = sumbu) with the same colours.
+  Markers of closed outlines sit on the middle of their first edge, because
+  the nested roof tiers share one centre. The starter plan still draws with
+  `node draw_plan.mjs --plan pusaka_plan.json --fill`.
 
 ## Notes on fixes applied while verifying
 

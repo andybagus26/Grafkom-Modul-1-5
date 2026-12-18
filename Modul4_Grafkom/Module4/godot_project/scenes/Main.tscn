@@ -30,7 +30,7 @@ script = ExtResource("2_path")
 control_points_json = "res://data/camera_path.json"
 seconds_per_lap = 12.0
 samples_per_segment = 10
-look_target = Vector3(0, 2, 0)
+look_target = Vector3(0, 2.6, 0)
 
 [node name="PathFollow3D" type="PathFollow3D" parent="CameraPath"]
 rotation_mode = 0

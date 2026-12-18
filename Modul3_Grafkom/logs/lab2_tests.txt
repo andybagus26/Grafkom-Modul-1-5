@@ -1,9 +1,9 @@
 
 --- Lab 1 ---
 [PASS] mymodel.obj valid (>=200 segitiga, UV, triangulated, winding CCW konsisten)
-[PASS] object->world = hitungan tangan  ->  (0.69282, -0.7, -1.4)
-[PASS] world->view = hitungan tangan  ->  (0.69282, -1.08465, -5.26056)
-[PASS] w_clip == -z_view  ->  w=5.260564
+[PASS] object->world = hitungan tangan  ->  (1.31677, -0.7, -0.732184)
+[PASS] world->view = hitungan tangan  ->  (1.31677, -1.22952, -4.60865)
+[PASS] w_clip == -z_view  ->  w=4.608650
 [PASS] cek handedness scene Lab 1 lulus
 [PASS] uji negatif: model dicerminkan terdeteksi
 [PASS] uji negatif: kamera dicerminkan terdeteksi

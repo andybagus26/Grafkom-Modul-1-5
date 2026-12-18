@@ -40,7 +40,7 @@ def run(label, mesh, tex, kw, repeats=3):
 
 def main():
     mesh, tex = R.load_scene("mymodel")
-    run("mymodel.obj (pilar, model sendiri)", mesh, tex, R.scene_kwargs("mymodel"))
+    run("mymodel.obj (Gapura Wringin Lawang, model sendiri)", mesh, tex, R.scene_kwargs("mymodel"))
     mesh, tex = R.load_scene("temple")
     run("data/pusaka_model.obj (candi, setelah rewind)", mesh.flipped_winding(), tex, R.scene_kwargs("temple"))
 

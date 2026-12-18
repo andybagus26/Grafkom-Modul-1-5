@@ -3,7 +3,7 @@
  *
  * Semua parameter scene disamakan dengan raster3d.py SCENES["mymodel"], supaya frame yang diekspor bisa
  * dibandingkan langsung dengan out/mymodel_raster.ppm (compare.py):
- *   kamera   PerspectiveCamera(fov 50, aspect 1, near 0.1, far 30), eye (0,1.2,3.8), target (0,0,0)
+ *   kamera   PerspectiveCamera(fov 50, aspect 1, near 0.1, far 30), eye (0,1.5,5.0), target (0,-0.1,0)
  *   model    rotasi y 35 derajat
  *   light    ambient 0.25 + directional 0.75 dari arah (0.5, 0.8, 0.6)   -> 0.25 + 0.75 * max(0, n.l)
  *   warna    texture di-decode sRGB -> linear, shading di linear, output di-encode sRGB
@@ -17,8 +17,8 @@
 (function () {
   "use strict";
   const SIZE = 512;
-  const EYE = [0.0, 1.2, 3.8];
-  const TARGET = [0.0, 0.0, 0.0];
+  const EYE = [0.0, 1.5, 5.0];
+  const TARGET = [0.0, -0.1, 0.0];
   const params = new URLSearchParams(location.search);
   const AUTO = params.get("export") === "1";
   const USE_TEX = params.get("tex") !== "0";     // ?tex=0 : abu-abu polos (eksperimen sumber selisih)

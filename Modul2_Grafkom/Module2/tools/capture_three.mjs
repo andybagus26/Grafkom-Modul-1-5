@@ -1,7 +1,7 @@
 /* Module 2 -- capture the Three.js render headlessly so it can be diffed
  * against the from-scratch raster with compare.mjs (Lab 3.1 / 3.2).
  *
- *   node tools/capture_three.mjs [--chrome PATH] [--plan ../pusaka_plan.json]
+ *   node tools/capture_three.mjs [--chrome PATH] [--plan ../wringin_lawang_plan.json]
  *
  * 1. serves the Module2 folder with node:http (no dependencies);
  * 2. opens web/index.html?dump=1&... in headless Chrome (--dump-dom), once
@@ -27,7 +27,7 @@ const CANDIDATES = [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
 ];
 const CHROME = arg("--chrome", process.env.CHROME || CANDIDATES.find((p) => existsSync(p)));
-const PLAN = arg("--plan", "../pusaka_plan.json");
+const PLAN = arg("--plan", "../wringin_lawang_plan.json");
 if (!CHROME) { console.error("no Chrome/Chromium found; pass --chrome PATH"); process.exit(2); }
 
 const TYPES = { ".html": "text/html", ".mjs": "text/javascript", ".js": "text/javascript",

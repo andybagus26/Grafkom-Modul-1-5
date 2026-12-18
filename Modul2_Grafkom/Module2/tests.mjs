@@ -91,7 +91,7 @@ check("E1 -- sample-centre: a 2x2 rect at (1,1) lights exactly (1,1),(2,1),(1,2)
 });
 
 check("plan -- worldToScreen flips y once and is invertible on a known point", () => {
-  const plan = loadPlan("pusaka_plan.json");
+  const plan = loadPlan("wringin_lawang_plan.json");
   const H = 600;
   const w2s = makeWorldToScreen(plan, H);
   const s = plan.scale_px_per_m, [ox, oy] = plan.origin_m;

@@ -13,7 +13,7 @@ export const CATEGORY_RGB = {
   axis:   [253, 231, 37],
 };
 
-export function loadPlan(path = "pusaka_plan.json") {
+export function loadPlan(path = "wringin_lawang_plan.json") {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 

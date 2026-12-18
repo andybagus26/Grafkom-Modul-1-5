@@ -15,7 +15,7 @@ const val = (k, d) => {
   return i >= 0 && process.argv[i + 1] ? +process.argv[i + 1] : d;
 };
 const W = val("--w", 800), H = val("--h", 600), ITERS = val("--iters", 20);
-const plan = loadPlan("pusaka_plan.json");
+const plan = loadPlan("wringin_lawang_plan.json");
 
 // flatten the plan into screen-space segments at a given zoom
 function segmentsAtZoom(zoom) {

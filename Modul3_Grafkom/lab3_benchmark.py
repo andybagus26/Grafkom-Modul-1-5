@@ -3,7 +3,7 @@ lab3_benchmark.py
 Lab 3 langkah 3: ukur frame time dan kualitas hard shadow, raster3d.py (shadow map) vs raytrace.py
 (shadow ray), lalu bandingkan dengan prediksi tertulis di docs/Lab3_prediksi.md.
 
-Scene: mymodel.obj + lantai (y = -1.2), kamera/light scene "mymodel", 512x512.
+Scene: mymodel.obj (Gapura Wringin Lawang) + lantai (y = -1.2), kamera/light scene "mymodel", 512x512.
 Waktu = median dari beberapa run (time.perf_counter), di mesin yang sama.
 
     python3 lab3_benchmark.py
@@ -95,8 +95,8 @@ def main():
         for i, im in enumerate(ims):
             panel.paste(im, (i * (W + 20), 0))
         panel.save("out/lab3_shadow_panel.png")
-        crop = (60, 60, 316, 316)          # zoom tepi bayangan kepala pilar
-        z = [Image.open(f"out/{n}.ppm").crop((130, 80, 258, 208)).resize((384, 384), Image.NEAREST) for n in names[:3]]
+        crop = (80, 250, 208, 378)         # zoom tepi bayangan belahan barat di lantai + kaki gapura
+        z = [Image.open(f"out/{n}.ppm").crop(crop).resize((384, 384), Image.NEAREST) for n in names[:3]]
         zp = Image.new("RGB", (3 * 384 + 40, 384), "white")
         for i, im in enumerate(z):
             zp.paste(im, (i * 404, 0))

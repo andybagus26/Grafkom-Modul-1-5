@@ -22,6 +22,7 @@ func _process(_delta: float) -> bool:
 		_check_spine_prediction()
 		_check_walker_fix()
 		_check_path_walker()
+		_check_gate()
 		print("[check] DONE")
 		return true   # quit
 	return false
@@ -47,9 +48,10 @@ func _check_camera() -> void:
 	# fly a quarter lap and check the camera faces the temple
 	var follow := _main.get_node("CameraPath/PathFollow3D") as PathFollow3D
 	follow.progress_ratio = 0.25
-	cam.look_at(Vector3(0, 2, 0), Vector3.UP)
+	var target: Vector3 = path.look_target
+	cam.look_at(target, Vector3.UP)
 	var fwd := -cam.global_transform.basis.z
-	var to_temple := (Vector3(0, 2, 0) - cam.global_position).normalized()
+	var to_temple := (target - cam.global_position).normalized()
 	print("[check] camera at %s faces temple: dot = %.4f" % [cam.global_position, fwd.dot(to_temple)])
 
 
@@ -129,3 +131,30 @@ func _check_path_walker() -> void:
 	var anim := 1.0 * 1.0 * 3.0
 	print("[check] path walker: path length %.2f m; 3.0 s -> root travelled %.3f m, animation stride %.3f m, slide %.3f m" % [
 		L, travelled, anim, travelled - anim])
+
+
+## The building: Gapura Wringin Lawang from res://data/wringin_lawang.json at
+## 1:2. Check its size, that the passage really is open, and that the ground
+## path of the spline walker never cuts through the gate.
+func _check_gate() -> void:
+	var gate := _main.get_node("TempleBlockout")
+	var parts: Dictionary = gate.parts
+	var all := AABB()
+	var first := true
+	for k in parts:
+		all = parts[k] if first else all.merge(parts[k])
+		first = false
+	# passage = gap between the two halves' inner faces (kaki_timur / kaki_barat)
+	var gap: float = parts["kaki_timur"].position.x - parts["kaki_barat"].end.x
+	print("[check] gate: %d boxes, size %.2f x %.2f x %.2f m (w x h x d), passage %.2f m, scale %.2f" % [
+		parts.size(), all.size.x, all.size.y, all.size.z, gap, gate.model_scale])
+	var pw := _main.get_node("PathWalker") as Path3D
+	var pts := pw.curve.get_baked_points()
+	var clearance := INF
+	for p in pts:
+		for k in parts:
+			var a: AABB = parts[k]
+			var dx := maxf(maxf(a.position.x - p.x, 0.0), p.x - a.end.x)
+			var dz := maxf(maxf(a.position.z - p.z, 0.0), p.z - a.end.z)
+			clearance = minf(clearance, sqrt(dx * dx + dz * dz))
+	print("[check] path walker min clearance to the gate footprint = %.2f m over %d baked points" % [clearance, pts.size()])

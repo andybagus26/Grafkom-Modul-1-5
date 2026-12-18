@@ -28,6 +28,7 @@ STEPS = [
     ("Lab 2: back-face culling", "culling_check.py", "logs/lab2_culling.txt"),
     ("Lab 3: frame Three.js (Chrome headless)", "tools/three_export.py", None),
     ("Lab 3: bandingkan raster vs Three.js", "compare.py out/mymodel_raster.ppm web/mymodel_three.ppm --diff out/mymodel_diff_raster_three.ppm", None),
+    ("Lab 3: sumber selisih raster vs Three.js (A/B/C)", "lab3_compare.py", "logs/lab3_compare.txt"),
     ("Lab 3: frame time + hard shadow", "lab3_benchmark.py", "logs/lab3_benchmark.txt"),
     ("Tes otomatis", "tests.py", "logs/lab2_tests.txt"),
 ]
@@ -37,7 +38,7 @@ def main():
     failed = []
     for title, cmd, log in STEPS:
         t0 = time.perf_counter()
-        if cmd.startswith("tools/three_export.py") and not os.path.exists(CHROME):
+        if cmd.startswith(("tools/three_export.py", "lab3_compare.py")) and not os.path.exists(CHROME):
             print(f"[LEWATI] {title}  (Google Chrome tidak ditemukan)")
             continue
         r = subprocess.run([sys.executable] + cmd.split(), capture_output=True, text=True)

@@ -1,12 +1,12 @@
 
-mymodel.obj (pilar, model sendiri) (432 segitiga, 512x512, waktu = terbaik dari 3 run)
+mymodel.obj (Gapura Wringin Lawang, model sendiri) (252 segitiga, 512x512, waktu = terbaik dari 3 run)
                   di-raster  di-cull   fragment  waktu (s)
-  tanpa culling         432        0      81866      0.098
-  dengan culling        218      214      60136      0.065
-  fragment turun 21730 (26.5%), waktu turun 34.0%, citra identik? PSNR inf dB
+  tanpa culling         252        0     143132      0.103
+  dengan culling        132      120     101770      0.070
+  fragment turun 41362 (28.9%), waktu turun 32.4%, citra identik? PSNR inf dB
 
 data/pusaka_model.obj (candi, setelah rewind) (180 segitiga, 512x512, waktu = terbaik dari 3 run)
                   di-raster  di-cull   fragment  waktu (s)
-  tanpa culling         180        0     277693      0.125
+  tanpa culling         180        0     277693      0.123
   dengan culling         76      104     220842      0.078
-  fragment turun 56851 (20.5%), waktu turun 37.4%, citra identik? PSNR inf dB
+  fragment turun 56851 (20.5%), waktu turun 36.9%, citra identik? PSNR inf dB

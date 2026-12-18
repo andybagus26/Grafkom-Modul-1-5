@@ -9,6 +9,11 @@ useless on a table, so this model is a fixed 1:50 SCALE MODEL: 0.31 m tall,
 0.26 m x 0.23 m, passage 0.07 m. index.html keeps ar-scale="fixed", and the
 scale is stated to the user in a hotspot, so nobody mistakes it for life size.
 
+Dimensions. Read from ../../../shared/wringin_lawang.json (real metres), the
+file shared with the Modul 2 floor plan, the Modul 3 mesh and the Modul 4
+Godot scene, then scaled 1:50 here. Moving the numbers there left the .glb
+byte-identical.
+
 Geometry. Only boxes (box() from make_temple_glb.py: 24 unshared vertices,
 flat normals, CCW-from-outside winding). Each half is a stack of shrinking
 boxes whose INNER face stays on the plane x = +/-0.035 -- that flat, sheer
@@ -28,28 +33,38 @@ Run: python make_gapura_glb.py -> assets/gapura_bentar.glb + assets/gapura_benta
 """
 from __future__ import annotations
 
+import json
 import os
 
 from make_temple_glb import OUT_DIR, write_glb, write_hotspots
 
+# Dimensions are NOT typed here: they come from the file shared by Modul 2-5
+# (Modul 2 floor plan, Modul 3 mesh, Modul 4 Godot scene), in real metres.
+SHARED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "shared", "wringin_lawang.json")
+with open(SHARED, encoding="utf-8") as _f:
+    SPEC = json.load(_f)
+
 SCALE = 1 / 50                     # model metres per real metre
-GAP = 0.035                        # half of the 0.07 m passage (3.5 m real)
+GAP = round(SPEC["passage_width"] / 2 * SCALE, 6)   # half of the 0.07 m passage (3.5 m real)
 
 BRICK = (0.62, 0.29, 0.20, 1.0)    # Majapahit red brick (bata merah)
 BRICK_D = (0.55, 0.25, 0.18, 1.0)
 BRICK_L = (0.68, 0.34, 0.24, 1.0)
 STONE = (0.42, 0.42, 0.40, 1.0)    # andesite steps
 
+_COLOURS = {"kaki": BRICK_D, "badan": BRICK, "pelipit": BRICK_L, "atap1": BRICK,
+            "atap2": BRICK_L, "atap3": BRICK, "puncak": BRICK_L}
+
+
+def _m(v):
+    """real metres -> model metres at 1:50, rounded so the float is stable"""
+    return round(v * SCALE, 6)
+
+
 # one half (x > 0) as (name, x_out, y_lo, y_hi, z_half, colour); inner face at x = GAP
-_HALF = [
-    ("kaki",    0.130, 0.012, 0.070, 0.100, BRICK_D),
-    ("badan",   0.115, 0.070, 0.160, 0.085, BRICK),
-    ("pelipit", 0.122, 0.160, 0.172, 0.092, BRICK_L),
-    ("atap1",   0.105, 0.172, 0.215, 0.075, BRICK),
-    ("atap2",   0.090, 0.215, 0.250, 0.058, BRICK_L),
-    ("atap3",   0.075, 0.250, 0.280, 0.040, BRICK),
-    ("puncak",  0.060, 0.280, 0.310, 0.022, BRICK_L),
-]
+_HALF = [(t["name"], _m(t["x_out"]), _m(t["y0"]), _m(t["y1"]), _m(t["z_half"]), _COLOURS[t["name"]])
+         for t in SPEC["half_tiers"]]
+_B, _S = SPEC["batur"], SPEC["stairs"]
 
 
 def _box_spec(x0, x1, y0, y1, z0, z1, color):
@@ -58,14 +73,16 @@ def _box_spec(x0, x1, y0, y1, z0, z1, color):
 
 
 def build_parts():
-    parts = {"batur": _box_spec(-0.130, 0.130, 0.0, 0.012, -0.115, 0.115, BRICK_D)}
+    parts = {"batur": _box_spec(-_m(_B["x_half"]), _m(_B["x_half"]), _m(_B["y0"]), _m(_B["y1"]),
+                                -_m(_B["z_half"]), _m(_B["z_half"]), BRICK_D)}
     for side, sgn in (("timur", +1), ("barat", -1)):
         for name, xo, y0, y1, zh, col in _HALF:
             xa, xb = sorted((sgn * GAP, sgn * xo))
             parts[f"{name}_{side}"] = _box_spec(xa, xb, y0, y1, -zh, zh, col)
     # andesite steps at both ends of the passage
-    parts["tangga_utara"] = _box_spec(-GAP, GAP, 0.0, 0.006, 0.115, 0.135, STONE)
-    parts["tangga_selatan"] = _box_spec(-GAP, GAP, 0.0, 0.006, -0.135, -0.115, STONE)
+    sx, sy, z0, z1 = _m(_S["x_half"]), _m(_S["y1"]), _m(_S["z_from"]), _m(_S["z_to"])
+    parts["tangga_utara"] = _box_spec(-sx, sx, 0.0, sy, z0, z1, STONE)
+    parts["tangga_selatan"] = _box_spec(-sx, sx, 0.0, sy, -z1, -z0, STONE)
     return parts
 
 

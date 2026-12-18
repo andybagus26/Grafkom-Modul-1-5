@@ -44,8 +44,8 @@ Laporan Lab 1–3, laporan Tugas Analisis, dan studi pendahuluan dikumpulkan ter
 ## Lab 1: cara mereproduksi
 
 ```bash
-python3 generate_mymodel.py      # -> mymodel.obj (432 segitiga, UV, winding CCW)
-python3 generate_texture.py      # -> texture.ppm (512x512, CC0, karya sendiri)
+python3 generate_mymodel.py      # -> mymodel.obj: Gapura Wringin Lawang dari ../shared/wringin_lawang.json (252 segitiga, UV, CCW)
+python3 generate_texture.py      # -> texture.ppm: atlas bata merah + andesit (512x512, CC0, karya sendiri)
 python3 validate_obj.py          # cek >=200 segitiga, UV, triangulated, winding konsisten
 python3 worked_example.py        # telusuran vertex, kolom M/V, presisi depth, cek handedness
 python3 tests.py                 # tes otomatis (exit 0 = lulus)
@@ -53,11 +53,12 @@ python3 tests.py                 # tes otomatis (exit 0 = lulus)
 
 | File | Isi |
 |---|---|
-| `mymodel.obj` | Model pilar bertingkat milik sendiri (bukan `make_model.py`) |
-| `texture.ppm` | Texture prosedural, lisensi CC0 |
-| `logs/lab1_validate_obj.txt` | Validasi model sebelum/sesudah perbaikan winding |
+| `mymodel.obj` | Model sendiri: **Gapura Wringin Lawang** (Trowulan), objek yang sama dengan denah Modul 2, scene Modul 4, dan model AR Modul 5. Ukuran dari `../shared/wringin_lawang.json` (skala 2,4/15,5, alas di y = −1,2); batur + 7 tingkat × 2 belahan + 2 tangga bertingkat, mesh tertutup |
+| `texture.ppm` | Atlas prosedural CC0: 1/8 bawah andesit (tangga), sisanya bata merah; UV planar 1 satuan = 16 m sehingga ukuran bata sama di semua sisi |
+| `logs/lab1_validate_obj_latest.txt` | Validasi model saat ini (Wringin Lawang) |
+| `logs/lab1_validate_obj.txt` | Riwayat: validasi model pilar lama sebelum/sesudah perbaikan winding |
 | `logs/lab1_worked_example.txt` | Angka telusuran object→screen, kolom M/V, tabel presisi depth |
-| `logs/lab1_raster_setelah_fix_winding.txt` | Jumlah fragment sebelum/sesudah perbaikan winding |
+| `logs/lab1_raster_setelah_fix_winding.txt` | Riwayat: jumlah fragment model pilar lama sebelum/sesudah perbaikan winding |
 | `logs/lab1_tests.txt` | Output `tests.py` |
 | `out/lab1_winding_sebelum_sesudah.png` | Render sebelum/sesudah perbaikan winding |
 
@@ -79,7 +80,7 @@ Atau satu per satu:
 | `python3 broken_scene.py --all` | inside-out, zfight, stretched | SSIM 0.789→1.000, 0.764→0.991, 0.735→1.000 |
 | `python3 perspective_check.py` | Contoh E4, lantai catur, texture berenang | u naif 0.5 vs benar 0.1 |
 | `python3 mipmap_demo.py` | piramida mip 4 level, candi dari jauh | kelap-kelip turun 38× |
-| `python3 culling_check.py` | back-face culling | fragment −26.5 % (mymodel), −20.5 % (candi) |
+| `python3 culling_check.py` | back-face culling | fragment −28.9 % (mymodel), −20.5 % (candi) |
 | `python3 tests.py` | E1–E5, Modul 2, near clip, z-buffer, frame referensi, raster vs raytrace | 27 tes lulus |
 
 **Data:** `data/pusaka_model.obj` + `data/relief.ppm` dihasilkan oleh `make_model.py` repo starter; `ref/` berisi
@@ -96,9 +97,10 @@ npx serve web                  # buka http://localhost:3000
 
 | Perintah | Isi | Hasil kunci |
 |---|---|---|
-| `python3 tools/three_export.py` | render viewer di Chrome headless, simpan `web/mymodel_three.ppm` + frame time | 0.60 ms/frame (Apple M1 Pro) |
-| `python3 compare.py out/mymodel_raster.ppm web/mymodel_three.ppm` | raster NumPy vs Three.js, kamera sama | 33.8 dB, SSIM 0.996 |
-| `python3 lab3_benchmark.py` | frame time + hard shadow (shadow map vs shadow ray) | raster 0.105 s, raytrace 2.42 s; shadow ×1.45 / ×1.52 |
+| `python3 tools/three_export.py` | render viewer di Chrome headless, simpan `web/mymodel_three.ppm` + frame time | 0.50 ms/frame (Apple M1 Pro) |
+| `python3 compare.py out/mymodel_raster.ppm web/mymodel_three.ppm` | raster NumPy vs Three.js, kamera sama | 34.2 dB, SSIM 0.987 |
+| `python3 lab3_compare.py` | sumber selisih: A tanpa texture/MSAA, B + texture, C + MSAA (`logs/lab3_compare.txt`) | A 51.2 dB (dalam tepat +1 kode), B 34.8 dB, C 34.2 dB |
+| `python3 lab3_benchmark.py` | frame time + hard shadow (shadow map vs shadow ray) | raster 0.116 s, raytrace 1.36 s; shadow ×1.31 / ×1.48 |
 
 Di browser: tombol **Ekspor PPM 512×512** mengunduh `mymodel_three.ppm`. Opsi URL `?tex=0`, `?aa=0`, dan
 `?model=nama.obj` dipakai untuk eksperimen di laporan.
@@ -124,4 +126,10 @@ Modul 1–5 ada di satu repo, https://github.com/andybagus26/Grafkom-Modul-1-5. 
 - clone bersih dari GitHub yang sebenarnya (`git clone https://github.com/andybagus26/Grafkom-Modul-1-5.git`) → venv baru → `pip install` → `make_model.py` →
   `tests.py`: 27 PASS, exit 0 (`logs/lab3_github_clone.txt`)
 - viewer dibuka dari URL Pages di Chrome 156 headless: pilar bertexture tampil, tanpa error JS / HTTP ≥ 400
-  (`out/lab3_pages_live.png`)
+  (`out/lab3_pages_live.png`; ini masih model pilar lama)
+
+**2026-12-18**, model diganti Gapura Wringin Lawang (tema bersama Modul 2–5), Chrome 159:
+- `python3 run_all_labs.py`: SEMUA LANGKAH OK, termasuk `lab3_compare.py` yang baru
+- `python3 tests.py`: semua lulus; nilai hitungan tangan vertex #1 (sudut bawah batur) dihitung ulang
+- raster vs raytrace mymodel: PSNR ∞; raster vs Three.js 34.2 dB
+- kamera scene `mymodel` dan viewer dimundurkan ke eye (0, 1.5, 5.0) → (0, −0.1, 0) karena gapura lebih lebar dari pilar

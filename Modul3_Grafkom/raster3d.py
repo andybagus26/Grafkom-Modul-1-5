@@ -35,10 +35,10 @@ SCENES = {
                    model=lambda: T.rot_y_deg(35) @ T.scale(1.4, 1.4, 1.4),
                    eye=(2.6, 2.0, 3.4), target=(0.0, 0.7, 0.0), fovy_deg=45.0, near=1.0, far=14.0,
                    light_dir=(0.4, 0.9, 0.6), ambient=0.15),
-    # Model sendiri (mymodel.obj). Kamera sama dengan web/viewer.js.
+    # Model sendiri (mymodel.obj = Gapura Wringin Lawang, lebar 2,0 x tinggi 2,4). Kamera sama dengan web/viewer.js.
     "mymodel": dict(obj="mymodel.obj", tex="texture.ppm",
                     model=lambda: T.rot_y_deg(35),
-                    eye=(0.0, 1.2, 3.8), target=(0.0, 0.0, 0.0), fovy_deg=50.0, near=0.1, far=30.0,
+                    eye=(0.0, 1.5, 5.0), target=(0.0, -0.1, 0.0), fovy_deg=50.0, near=0.1, far=30.0,
                     light_dir=(0.5, 0.8, 0.6), ambient=0.25),
 }
 

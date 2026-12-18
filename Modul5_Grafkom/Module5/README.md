@@ -12,7 +12,9 @@ The AR app (`ar_app/`) is a static page (`<model-viewer>` + vanilla JS).
 **Provenance (every asset in this repo):**
 `gapura_bentar.glb` -- procedural 1:50 model in the style of Gapura Wringin
 Lawang (Trowulan), geometry authored by Andy Bagus with `make_gapura_glb.py`,
-2026, CC0, no third-party or AI-generated geometry; facts in its hotspots from
+2026, CC0, no third-party or AI-generated geometry; dimensions read from
+`../../shared/wringin_lawang.json`, the same building as Modul 2 (plan), Modul 3
+(mesh) and Modul 4 (Godot scene); facts in its hotspots from
 the sources listed inside `assets/gapura_bentar.json`. `pusaka_temple.glb` --
 course starter, procedural (`make_temple_glb.py`), CC0-equivalent.
 `data/*_capture/` -- synthetic, rendered by `capture.py` from analytic scenes.

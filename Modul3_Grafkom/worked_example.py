@@ -22,7 +22,7 @@ np.set_printoptions(precision=4, suppress=True)
 # Parameter scene Lab 1 (dipatok di sini supaya satu sumber kebenaran)
 # ---------------------------------------------------------------------------
 OBJ_PATH = "mymodel.obj"
-VERTEX_INDEX = 1                     # indeks OBJ berbasis 1: vertex pertama = cincin dasar, segmen 0
+VERTEX_INDEX = 1                     # indeks OBJ berbasis 1: vertex pertama = sudut bawah batur, timur-laut
 ROT_Y_DEG = 30.0
 TRANSLATION = (0.0, 0.5, -1.0)
 EYE = (0.0, 1.5, 3.5)
